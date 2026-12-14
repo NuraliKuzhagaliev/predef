@@ -1,5 +1,7 @@
 # Slide content for the diploma presentation
 
+A ready deck built from this file: [`diploma-presentation.pptx`](diploma-presentation.pptx) (17 slides, speaker notes included). Rebuild it with `python scripts/build_deck.py` after re-running the experiment; numbers on the slides are read from `results/`.
+
 This is a **diploma project** presentation: the article is the scientific base (slide 4); most
 slides show the implementation. The existing pre-defense deck has 8 slides (title, relevance,
 literature, methodology, progress, expected results, timeline); the structure below replaces
