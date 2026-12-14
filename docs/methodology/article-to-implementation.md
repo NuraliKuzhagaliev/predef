@@ -44,7 +44,7 @@ flowchart LR
 | Alert model and JSON-Lines sink | makes the "alert burden" concrete and integration-ready |
 | End-to-end pipeline run with ground-truth evaluation | demonstrates the operating-point trade-off on the whole path |
 | Automated reproduction check against the article | turns "we report X" into a failing test if the code drifts |
-| Tests, Docker, scripts, documentation | engineering criteria of the diploma |
+| Tests, scripts, documentation | engineering criteria of the diploma |
 
 ## What is *not* new
 

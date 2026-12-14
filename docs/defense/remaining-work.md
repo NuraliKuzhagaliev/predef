@@ -28,7 +28,6 @@ pretends otherwise.
 ## Open questions
 
 * Should the diploma include the second dataset? If yes the 42-predictor models cannot be reused as is.
-* The `final-checklist.md` Docker row records whether the image was built and run.
 * The source article's data availability statement says no public repository identifier exists;
   publishing code here is a separate decision of the authors and supervisor, and the dataset itself
   must **not** be redistributed (academic-use conditions).
