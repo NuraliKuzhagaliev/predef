@@ -7,7 +7,7 @@ pretends otherwise.
 
 | # | Item | Why | Status |
 |---|---|---|---|
-| 1 | Put the repository on GitHub (public or access for the committee) and generate a GitDiagram of it; take the screenshot | requirement: architecture screenshot for slides | **TODO** (needs a public repo; the tool cannot run from here) |
+| 1 | Put the repository on GitHub (public or access for the committee) and generate a GitDiagram of it; take the screenshot | requirement: architecture screenshot for slides | Repo is public and the diagram is generated: https://gitdiagram.com/NuraliKuzhagaliev/predef . **TODO:** press *Download PNG* there and use it on slides 7 and 9 |
 | 2 | Render the Mermaid diagrams to images | slides need pictures | **Done**: `diagrams/*.png` and `*.svg` |
 | 3 | Take the screenshots listed in `final-checklist.md` (terminal demo, pytest, results) | evidence for the slides | **TODO** |
 | 4 | Re-run `python -m nids experiment` on the defense machine and check `article_comparison.csv` | proves reproducibility on your hardware | **TODO** |

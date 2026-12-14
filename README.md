@@ -60,6 +60,8 @@ in [`diagrams/`](diagrams/) together with rendered PNG/SVG images for slides.
 
 ![System architecture](diagrams/system-architecture.png)
 
+Repository map (GitDiagram): https://gitdiagram.com/NuraliKuzhagaliev/predef
+
 ```mermaid
 flowchart LR
     DS[("UNSW-NB15 CSV /<br/>sample flows")] --> RP["Collection<br/>CsvFlowSource (replay)"]

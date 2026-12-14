@@ -8,7 +8,7 @@ something is unverified or missing; **Open** = not done.
 |---|---|---|---|
 | Architecture | Done | `docs/architecture/system-architecture.md`, `data-flow.md`, `detection-pipeline.md`, `deployment.md`; components map to modules in `src/nids/` | Endpoints, SIEM and dashboard are drawn dashed: **not implemented** by design |
 | Prototype | Done | `python -m nids demo` scored `datasets/sample_flows.csv` (100 flows) and wrote `results/alerts_demo.jsonl`; `detect` replayed all 82,332 test flows (`results/alerts_*.jsonl`) | Reads CSV only; no live capture |
-| Diagrams | Done | 5 Mermaid diagrams in `docs/architecture/*.md`, sources in `diagrams/*.mmd`, one in README and one in `docs/methodology/` | Rendered to PNG+SVG in `diagrams/` (Mermaid 11 in a browser, Chrome headless); GitDiagram screenshot still to be taken on gitdiagram.com |
+| Diagrams | Done | 5 Mermaid diagrams in `docs/architecture/*.md`, sources in `diagrams/*.mmd`, one in README and one in `docs/methodology/` | Rendered to PNG+SVG in `diagrams/` (Mermaid 11 in a browser, Chrome headless); GitDiagram generated at https://gitdiagram.com/NuraliKuzhagaliev/predef (PNG export left to the student) |
 | Code | Done | `src/nids/` (modular, typed signatures, docstrings); `ruff check src tests` → "All checks passed!" | `ruff format` not applied (style only) |
 | Experimental methodology | Done | `docs/experiments/experimental-methodology.md` (question, hypotheses, setup, data, scenarios, procedure, validity) | – |
 | Testing | Done | `python -m pytest` → 62 passed (14 s), including 4 integration tests on the real data; plan in `docs/experiments/testing-plan.md` | no load/performance test; CI workflow file written but **not run** (not on GitHub) |
