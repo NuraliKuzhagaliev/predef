@@ -1,0 +1,9 @@
+.venv
+.git
+results
+models
+datasets/unsw-nb15
+**/__pycache__
+.pytest_cache
+legacy
+docs

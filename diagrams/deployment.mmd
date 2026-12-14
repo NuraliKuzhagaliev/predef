@@ -3,9 +3,9 @@ flowchart TB
         H1["Hosts / endpoints"] --> SW["Switch / TAP"] --> FE["Flow exporter<br/>(must emit the 42 UNSW-NB15 predictors)"]
     end
 
-    subgraph HOST["Analysis host (implemented and tested)"]
+    subgraph HOST["Analysis host: Python tested; Docker written, not built"]
         direction TB
-        subgraph PY["Python 3.11+ virtualenv"]
+        subgraph PY["Python 3.11+ virtualenv (Docker: not built)"]
             CLI["python -m nids<br/>detect | demo | audit | experiment"]
             LIB["package nids<br/>collection, preprocessing,<br/>detection, evaluation"]
         end

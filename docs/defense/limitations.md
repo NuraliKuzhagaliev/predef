@@ -26,7 +26,7 @@ State these yourself before the committee does. Most are also stated in the arti
 | Throughput measured once, CSV read + scoring + JSONL write, no network, one machine | no latency, memory or load testing |
 | Severity is a heuristic | not a research result |
 | Models are joblib pickles | loading an untrusted file can execute code; trust only your own files |
-| Windows/PowerShell scripts primary | Linux/macOS not tested |
+| Windows/PowerShell scripts primary; Docker image written, see final checklist for verification status | Linux/macOS not tested |
 
 ## What the project does *not* claim
 

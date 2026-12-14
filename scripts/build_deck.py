@@ -529,7 +529,7 @@ text(s, 7.1, 1.7, 5.4, 0.5, "Engineering", 22, True, AMBER)
 bullets(s, 7.1, 2.4, 5.4, 3.9, [
     "No live capture, SIEM or analyst dashboard",
     "Batch CSV replay only; no load or latency testing",
-    "Throughput measured once on one machine",
+    "Docker image written, not built or run",
     "No claim about independent networks",
 ], 19, gap=14)
 

@@ -33,6 +33,7 @@ skipped automatically when the files are absent. Unit tests use a small syntheti
 | Live capture, flow export, SIEM ingestion | not implemented |
 | Performance under load, memory limits | only measured once as throughput; no load test |
 | Dependency / model-file supply-chain safety | joblib files are pickles; documented risk, not tested |
+| Docker image | built and run only if the status in `docs/defense/final-checklist.md` says so |
 
 ## Test execution record
 
