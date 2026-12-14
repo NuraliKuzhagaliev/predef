@@ -1,0 +1,15 @@
+# Usage:
+#   docker compose run --rm nids experiment      # needs datasets/unsw-nb15/*.csv on the host
+#   docker compose run --rm nids demo            # needs models/pretrained/*.joblib on the host
+services:
+  nids:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: nids-unsw:0.1.0
+    volumes:
+      - ./datasets/unsw-nb15:/app/datasets/unsw-nb15:ro
+      - ./models:/app/models
+      - ./results:/app/results
+    environment:
+      NIDS_DATA_DIR: /app/datasets/unsw-nb15

@@ -1,0 +1,14 @@
+{
+  "binary": {
+    "selected_model_id": "random_forest",
+    "validation_macro_f1": 0.9507165135811169,
+    "test_macro_f1": 0.8828615040713044,
+    "model_path": "practical_nids\\results\\binary_selected_model.joblib"
+  },
+  "multiclass": {
+    "selected_model_id": "random_forest",
+    "validation_macro_f1": 0.5875281848973343,
+    "test_macro_f1": 0.4832286515469432,
+    "model_path": "practical_nids\\results\\multiclass_selected_model.joblib"
+  }
+}

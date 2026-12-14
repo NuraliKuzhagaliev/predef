@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.env
+# Licensed dataset (academic use) and large binary models are not redistributed.
+datasets/unsw-nb15/*.csv
+models/*.joblib
+models/pretrained/*.joblib
+# Generated alert logs may contain flow identifiers of the dataset; regenerate them.
+results/alerts_*.jsonl

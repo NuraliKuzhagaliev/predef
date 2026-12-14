@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nids-unsw"
+version = "0.1.0"
+description = "Auditable offline ML network intrusion detection prototype on UNSW-NB15 (diploma project)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.3.0",
+    "pandas==2.3.0",
+    "scipy==1.16.0",
+    "scikit-learn==1.7.0",
+    "joblib==1.5.1",
+    "matplotlib==3.10.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov", "ruff"]
+
+[project.scripts]
+nids = "nids.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = [
+    "integration: needs the real UNSW-NB15 CSV files in datasets/unsw-nb15 (skipped when absent)",
+    "slow: trains several models, takes more than a few seconds",
+]
+
+[tool.ruff]
+line-length = 110
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

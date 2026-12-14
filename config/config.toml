@@ -1,0 +1,21 @@
+# Experiment and prototype settings. Values mirror the protocol of the source
+# article (docs/research/Article_Tabayev_Kuzhagaliev.pdf, Section 4).
+
+[experiment]
+seed = 42                 # global random seed (article 4.3)
+validation_size = 0.20    # stratified 80/20 split of the training file (article 4.3)
+models = ["majority", "logistic_regression", "random_forest", "hist_gradient_boosting"]
+
+[threshold]
+fpr_budget = 0.01         # validation false-positive budget (article 4.4)
+group_folds = 5           # StratifiedGroupKFold folds; fold 0 is used (article 4.4)
+group_seed = 42
+
+[alerting]
+# Severity bands are an engineering heuristic of this prototype, not a result of the article.
+# score >= high_score -> "high"; score >= threshold -> "medium".
+high_score = 0.95
+sink = "jsonl"
+
+[pipeline]
+batch_size = 5000         # flows per replay batch

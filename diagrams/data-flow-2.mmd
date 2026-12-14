@@ -1,0 +1,14 @@
+flowchart LR
+    S[("Flow CSV")] -->|"batches of 5,000"| V["validate_features<br/>42 columns, finite numerics"]
+    V -->|"SchemaError"| X["abort: no partial alerts"]
+    V --> P["Pipeline.predict_proba<br/>(imputer, encoder, classifier)"]
+    P --> SC["attack score"]
+    SC --> D{"score >= threshold?"}
+    D -->|no| N["flow recorded as Normal"]
+    D -->|yes| F["family classifier<br/>(flagged flows only)"]
+    F --> A["Alert<br/>id, time, score, severity, family"]
+    A --> J[("alerts.jsonl")]
+    N --> R["per-flow result table"]
+    A --> R
+    R --> E["Compare with ground truth<br/>TP FP TN FN, recall, FPR, F1"]
+    E --> O[("results/metrics.json<br/>confusion_matrix.png")]

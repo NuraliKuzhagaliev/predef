@@ -1,0 +1,11 @@
+flowchart TD
+    A[("UNSW_NB15_training-set.csv<br/>175,341 flows")] --> B["Drop id, label, attack_cat<br/>-> 42 predictors"]
+    B --> C{"Split"}
+    C -->|"original protocol:<br/>stratified 80/20, seed 42"| D["Fit 4 configurations<br/>on 80 %"]
+    D --> E["Validation macro F1<br/>select best per task"]
+    E --> F["Refit selected on full training file"]
+    F --> G[("models/binary_selected.joblib<br/>models/multiclass_selected.joblib")]
+    C -->|"budget protocol:<br/>StratifiedGroupKFold on 39-predictor groups,<br/>fold 0, seed 42"| H["Fit on 140,272 rows"]
+    H --> I["Score 35,069 validation rows"]
+    I --> J["Threshold: max recall<br/>s.t. validation FPR <= 1 %"]
+    J --> K[("models/frozen_*.joblib<br/>(estimator + threshold)")]

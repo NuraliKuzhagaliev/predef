@@ -1,0 +1,6 @@
+flowchart LR
+    E["1. Event<br/>flow record with 42 predictors<br/>CsvFlowSource"] -->
+    P["2. Preprocessing<br/>validate schema; training-fitted<br/>imputation, scaling / encoding"] -->
+    D["3. Detection<br/>Random forest attack score<br/>decision: score >= threshold"] -->
+    A["4. Alert<br/>family label for flagged flows<br/>severity, JSON line"] -->
+    V["5. Evaluation<br/>compare with label / attack_cat<br/>metrics + figures"]

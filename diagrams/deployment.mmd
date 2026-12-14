@@ -1,0 +1,26 @@
+flowchart TB
+    subgraph NET["Monitored network (target context, NOT implemented)"]
+        H1["Hosts / endpoints"] --> SW["Switch / TAP"] --> FE["Flow exporter<br/>(must emit the 42 UNSW-NB15 predictors)"]
+    end
+
+    subgraph HOST["Analysis host: Python tested; Docker written, not built"]
+        direction TB
+        subgraph PY["Python 3.11+ virtualenv (Docker: not built)"]
+            CLI["python -m nids<br/>detect | demo | audit | experiment"]
+            LIB["package nids<br/>collection, preprocessing,<br/>detection, evaluation"]
+        end
+        FS1[("datasets/<br/>UNSW-NB15 CSVs (not in git)")]
+        FS2[("models/<br/>*.joblib (not in git)")]
+        FS3[("results/<br/>metrics, figures, alerts.jsonl")]
+        CLI --> LIB
+        FS1 --> LIB
+        LIB <--> FS2
+        LIB --> FS3
+    end
+
+    subgraph SOC["Security operations (NOT implemented)"]
+        SH["Log shipper / SIEM"] --> DB["Analyst dashboard"]
+    end
+
+    FE -.->|"flow CSV (future)"| FS1
+    FS3 -.->|"alerts.jsonl (future)"| SH

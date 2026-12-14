@@ -1,0 +1,58 @@
+flowchart LR
+    subgraph SRC["Data sources"]
+        DS1[("UNSW-NB15<br/>training / testing CSV<br/>datasets/unsw-nb15")]
+        DS2[("sample_flows.csv<br/>100 unlabelled flows")]
+        EP[["Endpoints / network sensors<br/>+ flow exporter"]]
+    end
+
+    subgraph COL["Collection"]
+        RP["CsvFlowSource<br/>collection/replay.py<br/>batch replay"]
+    end
+
+    subgraph PROC["Data processing"]
+        SV["Schema validation<br/>schema.py"]
+        PP["Preprocessing pipeline<br/>impute / scale / encode<br/>preprocessing/pipelines.py"]
+    end
+
+    subgraph DET["Detection / ML"]
+        BIN["Binary detector<br/>Random forest (60 trees)<br/>detection/detector.py"]
+        TH["Frozen threshold<br/>FPR budget 1 %<br/>detection/threshold.py"]
+        FAM["Family classifier<br/>10-class Random forest"]
+    end
+
+    subgraph ALR["Alerting"]
+        AL["Alert + severity<br/>detection/alerts.py"]
+        JL[("alerts.jsonl")]
+    end
+
+    subgraph EVAL["Evaluation"]
+        EV["Metrics: recall, FPR, precision,<br/>macro F1, per-family recall<br/>evaluation/metrics.py"]
+        GT[("Ground truth<br/>label, attack_cat")]
+    end
+
+    subgraph STO["Storage"]
+        MD[("models/*.joblib")]
+        RS[("results/<br/>metrics.json, csv, png, md")]
+    end
+
+    SIEM[["SIEM / log shipper"]]
+    AN[["Analyst dashboard"]]
+
+    DS1 --> RP
+    DS2 --> RP
+    EP -.-> RP
+    RP --> SV --> PP --> BIN
+    TH --> BIN
+    BIN -->|score >= threshold| FAM
+    BIN --> AL
+    FAM --> AL
+    AL --> JL
+    JL -.-> SIEM -.-> AN
+    JL --> EV
+    GT --> EV
+    EV --> RS
+    BIN --- MD
+    FAM --- MD
+
+    classDef future stroke-dasharray: 5 5,fill:#f6f6f6,color:#666;
+    class EP,SIEM,AN future;

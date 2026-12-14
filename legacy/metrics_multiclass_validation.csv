@@ -1,0 +1,12 @@
+task,model_id,model,validation_fit_seconds,validation_rows,accuracy,balanced_accuracy,macro_precision,macro_recall,macro_f1,weighted_f1,macro_ovr_roc_auc,fit_warning_count,fit_warnings
+multiclass,random_forest,Random forest,33.525404699961655,35069,0.7770395506002452,0.6179910046951533,0.5874793408796218,0.6179910046951533,0.5875281848973343,0.8026997139977621,0.947456984863343,0,
+multiclass,hist_gradient_boosting,HistGradientBoosting,8.984025500016287,35069,0.7587042687273661,0.6933957646407711,0.569867220241435,0.6933957646407711,0.5861608971009824,0.7894054916338501,0.9629425137574985,0,
+multiclass,logistic_regression,Logistic regression,55.686364399967715,35069,0.6710770195899513,0.5874535837772178,0.4440175953549564,0.5874535837772178,0.40771959682643066,0.7172260000144053,0.946968638958668,2,"scipy.optimize: The `disp` and `iprint` options of the L-BFGS-B solver are deprecated and will be removed in SciPy 1.18.0. | lbfgs failed to converge after 600 iteration(s) (status=1):
+STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT
+
+Increase the number of iterations to improve the convergence (max_iter=600).
+You might also want to scale the data as shown in:
+    https://scikit-learn.org/stable/modules/preprocessing.html
+Please also refer to the documentation for alternative solver options:
+    https://scikit-learn.org/stable/modules/linear_model.html#logistic-regression"
+multiclass,majority,Majority baseline,0.05699780001305044,35069,0.3193703840999173,0.1,0.03193703840999173,0.1,0.04841254403596361,0.15461532784019857,0.5,0,

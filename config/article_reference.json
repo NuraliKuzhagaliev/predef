@@ -1,0 +1,35 @@
+{
+  "_source": "docs/research/Article_Tabayev_Kuzhagaliev.pdf (values copied from the article text; 4-decimal rounding as printed)",
+  "_tolerance_abs": 0.000051,
+  "original_binary_test": {
+    "random_forest":          {"macro_f1": 0.8829, "attack_precision": 0.8416, "attack_recall": 0.9794, "false_positive_rate": 0.2259},
+    "hist_gradient_boosting": {"macro_f1": 0.9079, "attack_precision": 0.8811, "attack_recall": 0.9673, "false_positive_rate": 0.1599},
+    "logistic_regression":    {"macro_f1": 0.8292, "attack_precision": 0.8020, "attack_recall": 0.9306, "false_positive_rate": 0.2814},
+    "majority":               {"macro_f1": 0.3551, "attack_precision": 0.5506, "attack_recall": 1.0000, "false_positive_rate": 1.0000}
+  },
+  "original_multiclass_test": {
+    "random_forest":          {"macro_f1": 0.4832, "macro_recall": 0.5541, "weighted_f1": 0.7582, "accuracy": 0.7127},
+    "hist_gradient_boosting": {"macro_f1": 0.4807, "macro_recall": 0.6399, "weighted_f1": 0.7286, "accuracy": 0.6714},
+    "logistic_regression":    {"macro_f1": 0.3515, "macro_recall": 0.5491, "weighted_f1": 0.6848, "accuracy": 0.6203},
+    "majority":               {"macro_f1": 0.0620, "macro_recall": 0.1000, "weighted_f1": 0.2787, "accuracy": 0.4494}
+  },
+  "original_validation_macro_f1": {
+    "binary_random_forest": 0.9507, "binary_hist_gradient_boosting": 0.9418,
+    "multiclass_random_forest": 0.5875, "multiclass_hist_gradient_boosting": 0.5862
+  },
+  "audit": {
+    "repeated_all_columns_train": 0, "repeated_all_columns_test": 0,
+    "repeated_without_id_train": 67601, "repeated_without_id_test": 26387,
+    "repeated_predictors_train": 74301, "repeated_predictors_test": 28386,
+    "unique_predictor_vectors_train": 101040, "unique_predictor_vectors_test": 53946,
+    "label_conflict_groups_train": 1772, "label_conflict_groups_test": 575,
+    "test_rows_matching_train_vector": 8541
+  },
+  "frozen_budget_seed42_fold0": {
+    "random_forest_42":          {"test_recall": 0.8970, "test_fpr": 0.0393, "threshold": 0.8088},
+    "hist_gradient_boosting_42": {"test_recall": 0.9180, "test_fpr": 0.0431, "threshold": 0.7770},
+    "random_forest_39":          {"test_recall": 0.8965, "test_fpr": 0.0409, "threshold": 0.8073},
+    "hist_gradient_boosting_39": {"test_recall": 0.9014, "test_fpr": 0.0348, "threshold": 0.8014}
+  },
+  "frozen_rf42_fuzzers_recall": {"default": 0.8509, "budget": 0.3936}
+}
