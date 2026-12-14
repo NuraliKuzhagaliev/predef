@@ -382,25 +382,25 @@ bullets(s, 0.6, 5.75, 12.1, 1.2, [
 ], 16, gap=6)
 
 # 9 Implementation
-s = new_slide("Implementation", 9, notes="Small modules, each with tests; the code is the evidence.")
-bullets(s, 0.6, 1.5, 5.9, 5.0, [
+s = new_slide("Implementation", 9, notes="Small modules, each with tests; the code is the evidence. "
+              "The picture is the GitDiagram map of the repository.")
+bullets(s, 0.6, 1.4, 6.3, 2.4, [
     "Python 3.13, scikit-learn 1.7.0 (pinned), package nids",
     "Modules: schema, data/audit, preprocessing, detection, pipeline, evaluation, experiment, cli",
-    "Work-around for the StratifiedGroupKFold shuffle defect without patching the library",
-    "The article's pretrained models load unchanged",
-], 17, gap=12)
-code_card(s, 6.8, 1.5, 5.9, 3.8, [
-    "def select_threshold(y_true, score,",
-    "                     budget=0.01):",
+    "Work-around for the StratifiedGroupKFold shuffle defect; article models load unchanged",
+], 16, gap=8)
+code_card(s, 0.6, 3.75, 6.3, 2.75, [
+    "def select_threshold(y_true, score, budget=0.01):",
     "    fpr, tpr, thresholds = roc_curve(",
-    "        y_true, score,",
-    "        drop_intermediate=False)",
+    "        y_true, score, drop_intermediate=False)",
     "    ok = np.flatnonzero(fpr <= budget)",
     "    best = ok[np.argmax(tpr[ok])]",
     "    return float(thresholds[best])",
-], 16)
-text(s, 6.8, 5.45, 5.9, 0.5, "src/nids/detection/threshold.py: max recall subject to validation "
-     "FPR ≤ budget", 12, False, MUTED)
+], 13)
+text(s, 0.6, 6.55, 6.3, 0.3, "src/nids/detection/threshold.py: max recall subject to validation FPR ≤ budget",
+     11, False, MUTED)
+card(s, 7.2, 1.3, 5.5, 5.55, TINT, name="GitDiagram card")
+picture(s, ROOT / "diagrams" / "gitdiagram.png", 7.3, 1.4, 5.3, 5.35, "GitDiagram of the repository")
 
 # 10 Prototype
 s = new_slide("Prototype", 10, notes=(
