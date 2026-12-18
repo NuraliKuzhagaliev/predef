@@ -1,9 +1,10 @@
-import { ArrowDown, ArrowRight, ArrowUp, ChevronLeft, ChevronRight, Radio, Search, ShieldOff, Square } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUp, Bell, ChevronLeft, ChevronRight, Radio, RefreshCw, Search, ShieldOff, Square } from "lucide-react";
 import { useRef, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../api";
+import DetailPane from "../components/DetailPane";
 import { RunPicker, useSelectedRun } from "../components/RunPicker";
-import { Empty, ErrorBox, Loading, ReplayNotice, Severity } from "../components/ui";
+import { Empty, ErrorBox, Kpi, Loading, ReplayNotice } from "../components/ui";
 import { int, num, whenShort } from "../format";
 import { useAsync } from "../hooks";
 
@@ -11,10 +12,10 @@ const PAGE = 50;
 const FAMILIES = ["Analysis", "Backdoor", "DoS", "Exploits", "Fuzzers", "Generic", "Reconnaissance", "Shellcode", "Worms"];
 
 export default function Alerts() {
-  const nav = useNavigate();
   const [params, setParams] = useSearchParams();
   const { runs, id, select } = useSelectedRun();
   const [q, setQ] = useState(params.get("q") ?? "");
+  const selected = params.get("a");
   const seen = useRef<Set<number>>(new Set());
   const f = { q: params.get("q") ?? "", severity: params.get("severity") ?? "", family: params.get("family") ?? "",
     truth: params.get("truth") ?? "", sort: params.get("sort") ?? "score", desc: params.get("desc") !== "0",
@@ -38,8 +39,6 @@ export default function Alerts() {
 
   return (
     <>
-      <h1>Alerts</h1>
-      <p className="sub">Flows the model flagged as attacks. “Ground truth” comes from the dataset's labels and is shown for evaluation only.</p>
       {run.data?.mode === "replay" && <ReplayNotice />}
       {live && run.data && (
         <div className="card progress"><div className="row between"><span className="row"><Radio size={16} color="var(--signal)" />
@@ -48,7 +47,14 @@ export default function Alerts() {
           <div className="bar" style={{ marginTop: 12 }}><i style={{ width: `${(run.data.n_processed / run.data.n_rows) * 100}%` }} /></div></div>)}
       {runs.error && <ErrorBox error={runs.error} retry={runs.reload} />}
       {runs.data?.length === 0 && <Empty icon={ShieldOff}><b>No analysis yet</b><p className="muted">Alerts appear here after you analyse a file.</p><Link to="/analyze"><button className="primary">Analyze a CSV file <ArrowRight size={16} /></button></Link></Empty>}
-      {runs.data && runs.data.length > 0 && (
+      {runs.data && runs.data.length > 0 && (<>
+        <div className="grid g4" style={{ marginBottom: 14 }}>
+          <Kpi icon={Bell} label="Total alerts" value={run.data?.n_alerts ?? 0} />
+          <Kpi icon={Bell} tone="info" label="Flows analysed" value={run.data?.n_processed ?? 0} />
+          <Kpi icon={Bell} tone="bad" label="High severity" value={run.data?.summary?.severity_counts.high ?? 0} />
+          <Kpi icon={Bell} tone="truth" label="Ground truth" value={hasTruth ? run.data?.metrics ? run.data.metrics.binary.tp + run.data.metrics.binary.fn : 0 : 0} format={(n) => hasTruth ? `${Math.round(n).toLocaleString("en-US")} attacks` : "none"} />
+        </div>
+        <div className={`split${selected ? "" : " single"}`}>
         <div className="card">
           <div className="toolbar">
             <RunPicker runs={runs.data} value={id} onChange={select} />
@@ -61,6 +67,7 @@ export default function Alerts() {
               <select id="fam" value={f.family} onChange={(e) => set({ family: e.target.value })}><option value="">All</option>{FAMILIES.map((x) => <option key={x}>{x}</option>)}</select></div>
             {hasTruth && <div className="field"><label htmlFor="tr">Ground truth</label>
               <select id="tr" value={f.truth} onChange={(e) => set({ truth: e.target.value })}><option value="">All</option><option value="attack">Attack</option><option value="normal">Normal (false alarm)</option></select></div>}
+            <button className="round" onClick={() => { run.reload(); page.reload(); }} aria-label="Refresh"><RefreshCw size={20} /></button>
           </div>
           {page.error && <div style={{ marginTop: 14 }}><ErrorBox error={page.error} retry={page.reload} /></div>}
           {page.loading && !page.data && <div style={{ marginTop: 14 }}><Loading /></div>}
@@ -73,14 +80,14 @@ export default function Alerts() {
               <th className="num"><a href="#" onClick={(e) => { e.preventDefault(); sortBy("score"); }}>Score {arrow("score")}</a></th>
               <th>Severity</th>{hasTruth && <th>Ground truth</th>}<th /></tr></thead><tbody>
               {page.data.items.map((a) => (
-                <tr key={a.id} className={`click${isNew(a.id) ? " enter" : ""}`} onClick={() => nav(`/alerts/${a.run_id}/${a.id}`)}>
+                <tr key={a.id} className={`click${isNew(a.id) ? " enter" : ""}${selected === String(a.id) ? " sel" : ""}`} onClick={() => set({ a: String(a.id) })}>
                   <td style={{ whiteSpace: "nowrap" }}>{a.flow_time ? whenShort(a.flow_time) : <span title="Detection time; the file has no flow timestamp">{whenShort(a.detected_at)}</span>}</td>
                   {hasAddr && <>
                     <td className="mono">{a.src_ip ? `${a.src_ip}${a.src_port ? ":" + a.src_port : ""}` : <span className="faint">–</span>}</td>
                     <td className="mono">{a.dst_ip ? `${a.dst_ip}${a.dst_port ? ":" + a.dst_port : ""}` : <span className="faint">–</span>}</td></>}
                   <td className="mono" style={{ whiteSpace: "nowrap" }}>{a.protocol}</td><td><b>{a.predicted_family}</b></td>
                   <td className="num"><div className="scorebar"><i><b style={{ width: `${a.score * 100}%` }} /></i><span className="mono">{num(a.score, 3)}</span></div></td>
-                  <td><Severity level={a.severity} /></td>
+                  <td><span className={`sev-ico sev-${a.severity}`}><Bell size={17} fill="currentColor" />{a.severity}</span></td>
                   {hasTruth && <td>{a.ground_truth && (a.ground_truth.label === 1
                     ? <span className="badge b-truth">{a.ground_truth.family ?? "attack"}</span>
                     : <span className="badge b-high">False alarm</span>)}</td>}
@@ -90,7 +97,10 @@ export default function Alerts() {
               <span className="row"><button className="sm" disabled={f.page === 0} onClick={() => set({ page: String(f.page - 1) })}><ChevronLeft size={15} />Previous</button>
                 <button className="sm" disabled={(f.page + 1) * PAGE >= page.data.total} onClick={() => set({ page: String(f.page + 1) })}>Next<ChevronRight size={15} /></button></span></div>
           </>)}
-        </div>)}
+        </div>
+        {selected && id && <DetailPane runId={id} alertId={selected} onClose={() => set({ a: "" })} />}
+        </div>
+      </>)}
     </>
   );
 }
