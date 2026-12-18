@@ -35,3 +35,30 @@ export function useAsync<T>(fn: () => Promise<T>, deps: unknown[], poll?: (d: T)
 
   return { ...state, reload: useCallback(() => setTick((t) => t + 1), []) };
 }
+
+/** Animates a number from 0 to `target`; honours prefers-reduced-motion. */
+export function useCountUp(target: number, ms = 800): number {
+  const [value, setValue] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setValue(target); return; }
+    let frame = 0;
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, (now - start) / ms);
+      setValue(target * (1 - Math.pow(1 - t, 3)));
+      if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [target, ms]);
+  return value;
+}
+
+export function useTheme(): [string, () => void] {
+  const [theme, setTheme] = useState(() => localStorage.getItem("theme") ?? "dark");
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+  return [theme, () => setTheme((t) => (t === "dark" ? "light" : "dark"))];
+}
