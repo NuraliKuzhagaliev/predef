@@ -55,10 +55,10 @@ export function useCountUp(target: number, ms = 800): number {
 }
 
 export function useTheme(): [string, () => void] {
-  const [theme, setTheme] = useState(() => localStorage.getItem("theme") ?? "dark");
+  const [theme, setTheme] = useState(() => localStorage.getItem("theme-v2") ?? "light");
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    localStorage.setItem("theme", theme);
+    localStorage.setItem("theme-v2", theme);
   }, [theme]);
   return [theme, () => setTheme((t) => (t === "dark" ? "light" : "dark"))];
 }

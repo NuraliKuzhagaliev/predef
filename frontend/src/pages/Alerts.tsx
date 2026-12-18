@@ -42,7 +42,7 @@ export default function Alerts() {
       <p className="sub">Flows the model flagged as attacks. “Ground truth” comes from the dataset's labels and is shown for evaluation only.</p>
       {run.data?.mode === "replay" && <ReplayNotice />}
       {live && run.data && (
-        <div className="card progress"><div className="row between"><span className="row"><Radio size={16} color="var(--accent)" />
+        <div className="card progress"><div className="row between"><span className="row"><Radio size={16} color="var(--signal)" />
           <b>Replaying</b><span className="muted">{int(run.data.n_processed)} of {int(run.data.n_rows)} rows · {int(run.data.n_alerts)} alerts so far</span></span>
           <button className="sm" onClick={() => api.cancel(run.data!.id).then(run.reload)}><Square size={13} />Stop replay</button></div>
           <div className="bar" style={{ marginTop: 12 }}><i style={{ width: `${(run.data.n_processed / run.data.n_rows) * 100}%` }} /></div></div>)}

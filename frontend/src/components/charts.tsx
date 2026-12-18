@@ -7,27 +7,28 @@ export function Histogram({ edges, all, alerts }: { edges: number[]; all: number
   const y = (v: number) => pad.t + (h - pad.t - pad.b) * (1 - v / max);
   return (
     <svg className="hist" viewBox={`0 0 ${w} ${h}`} width="100%" role="img" aria-label="Distribution of attack scores">
+      <defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="var(--ink)" strokeWidth="1.2" /></pattern></defs>
       {[0, 0.5, 1].map((f) => (
-        <g key={f}><line x1={pad.l} x2={w - pad.r} y1={y(max * f)} y2={y(max * f)} stroke="var(--line)" strokeDasharray={f ? "3 4" : ""} />
-          <text x={pad.l - 8} y={y(max * f) + 4} fill="var(--faint)" fontSize="10.5" textAnchor="end">{int(Math.round(max * f))}</text></g>
+        <g key={f}><line x1={pad.l} x2={w - pad.r} y1={y(max * f)} y2={y(max * f)} stroke="var(--rule)" strokeDasharray={f ? "2 4" : ""} />
+          <text x={pad.l - 8} y={y(max * f) + 4} fill="var(--ink-3)" fontSize="10.5" textAnchor="end">{int(Math.round(max * f))}</text></g>
       ))}
       {all.map((v, i) => (
         <g key={i}>
-          <rect className="b" style={{ animationDelay: `${i * 25}ms` }} x={pad.l + i * bw + 2} y={y(v)} width={bw - 4} height={Math.max(0, h - pad.b - y(v))} rx="3" fill="var(--surface-3)" stroke="var(--line-2)" strokeWidth=".5">
+          <rect className="b" style={{ animationDelay: `${i * 25}ms` }} x={pad.l + i * bw + 2} y={y(v)} width={bw - 4} height={Math.max(0, h - pad.b - y(v))} fill="url(#hatch)" stroke="var(--ink)" strokeWidth=".8">
             <title>{`score ${edges[i].toFixed(2)}–${edges[i + 1].toFixed(2)}: ${int(v)} flows`}</title></rect>
-          <rect className="b" style={{ animationDelay: `${i * 25 + 120}ms` }} x={pad.l + i * bw + 2} y={y(alerts[i])} width={bw - 4} height={Math.max(0, h - pad.b - y(alerts[i]))} rx="3" fill="var(--accent)">
+          <rect className="b" style={{ animationDelay: `${i * 25 + 120}ms` }} x={pad.l + i * bw + 2} y={y(alerts[i])} width={bw - 4} height={Math.max(0, h - pad.b - y(alerts[i]))} fill="var(--signal)">
             <title>{`${int(alerts[i])} alerts`}</title></rect>
         </g>
       ))}
       {[0, 0.25, 0.5, 0.75, 1].map((f) => (
-        <text key={f} x={pad.l + f * (w - pad.l - pad.r)} y={h - 8} fill="var(--faint)" fontSize="10.5" textAnchor="middle">{f.toFixed(2)}</text>
+        <text key={f} x={pad.l + f * (w - pad.l - pad.r)} y={h - 8} fill="var(--ink-3)" fontSize="10.5" textAnchor="middle">{f.toFixed(2)}</text>
       ))}
-      <text x={(w + pad.l) / 2} y={h - 0} fill="var(--faint)" fontSize="9.5" textAnchor="middle" />
+      <text x={(w + pad.l) / 2} y={h - 0} fill="var(--ink-3)" fontSize="9.5" textAnchor="middle" />
     </svg>
   );
 }
 
-export function Bars({ items, color = "var(--accent)" }: { items: { label: string; value: number }[]; color?: string }) {
+export function Bars({ items, color = "var(--ink)" }: { items: { label: string; value: number }[]; color?: string }) {
   const max = Math.max(1, ...items.map((i) => i.value));
   if (!items.length) return <div className="muted">No data</div>;
   return (
@@ -42,14 +43,9 @@ export function Bars({ items, color = "var(--accent)" }: { items: { label: strin
 }
 
 export function ConfusionMatrix({ tn, fp, fn, tp }: { tn: number; fp: number; fn: number; tp: number }) {
-  const total = Math.max(1, tn + fp + fn + tp);
-  const tile = (n: number, good: boolean, label: string, delay: number) => {
-    const share = n / total, color = good ? "var(--ok)" : "var(--bad)";
-    return (
-      <div className="cell" style={{ animationDelay: `${delay}ms`, background: `color-mix(in oklab, ${color} ${Math.round(8 + share * 60)}%, var(--surface-2))` }}>
-        <b>{int(n)}</b><span>{label}</span></div>
-    );
-  };
+  const tile = (n: number, good: boolean, label: string, delay: number) => (
+    <div className={`cell ${good ? "good" : "bad"}`} style={{ animationDelay: `${delay}ms` }}><b>{int(n)}</b><span>{label}</span></div>
+  );
   return (
     <div className="cm" role="group" aria-label="Confusion matrix">
       <span /><span className="hd">Predicted normal</span><span className="hd">Predicted attack</span>

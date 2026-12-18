@@ -1,7 +1,5 @@
-import { FlaskConical, Info, LayoutDashboard, Moon, ShieldAlert, Sun, UploadCloud } from "lucide-react";
 import { NavLink, Route, Routes, useLocation } from "react-router-dom";
 import { api } from "./api";
-import { Logo } from "./components/ui";
 import { useAsync, useTheme } from "./hooks";
 import About from "./pages/About";
 import AlertDetail from "./pages/AlertDetail";
@@ -10,35 +8,30 @@ import Analyze from "./pages/Analyze";
 import Dashboard from "./pages/Dashboard";
 import Experiments from "./pages/Experiments";
 
-const links = [
-  ["/", "Dashboard", LayoutDashboard], ["/analyze", "Analyze Data", UploadCloud], ["/alerts", "Alerts", ShieldAlert],
-  ["/experiments", "Experiments", FlaskConical], ["/about", "About / Model", Info],
-] as const;
+const links = [["/", "Dashboard"], ["/analyze", "Analyze data"], ["/alerts", "Alerts"], ["/experiments", "Experiments"], ["/about", "About / model"]] as const;
 
 export default function App() {
   const health = useAsync(api.health, []);
   const [theme, toggle] = useTheme();
   const location = useLocation();
   const ready = health.data?.model_loaded;
-  const state = health.error ? ["var(--bad)", "Backend unreachable"] : !health.data ? ["var(--warn)", "Connecting…"]
-    : ready ? ["var(--ok)", "Backend and model ready"] : ["var(--bad)", "Model not loaded"];
-  const ThemeIcon = theme === "dark" ? Sun : Moon;
+  const state = health.error ? "Backend unreachable" : !health.data ? "Connecting" : ready ? "Model ready" : "Model not loaded";
   return (
     <div className="shell">
-      <aside className="side">
-        <div className="brand"><Logo /><div><b>NIDS Console</b><small>Flow-based intrusion detection</small></div></div>
-        <nav className="nav" aria-label="Main">
-          {links.map(([to, label, Icon]) => <NavLink key={to} to={to} end={to === "/"}><Icon size={19} />{label}</NavLink>)}
-        </nav>
-        <div className="side-foot">
-          <div className="status-chip"><i className="dot pulse" style={{ color: state[0] }} /><span>{state[1]}<br /><small className="faint">Offline analysis · no live capture</small></span></div>
-          <button className="theme-btn ghost" onClick={toggle} aria-label="Toggle colour theme"><ThemeIcon size={16} />{theme === "dark" ? "Light theme" : "Dark theme"}</button>
+      <header className="mast">
+        <div className="mast-top">
+          <div className="word"><b>NIDS</b><span>Flow audit console</span></div>
+          <div className="mast-right">
+            <span className="st"><i className={`dot${health.data ? "" : " pulse"}`} style={{ display: "inline-block", marginRight: 8, color: ready ? "var(--ok)" : "var(--signal)" }} />{state} · offline analysis, no live capture</span>
+            <button className="sm ghost" onClick={toggle} aria-label="Toggle colour theme">{theme === "dark" ? "Paper" : "Ink"}</button>
+          </div>
         </div>
-      </aside>
+        <nav className="nav" aria-label="Main">
+          {links.map(([to, label], i) => <NavLink key={to} to={to} end={to === "/"}><i>{String(i + 1).padStart(2, "0")}</i>{label}</NavLink>)}
+        </nav>
+      </header>
       <main className="main">
-        <div className="topbar-m"><div className="row"><Logo /><b>NIDS Console</b></div>
-          <button className="sm ghost" onClick={toggle} aria-label="Toggle colour theme"><ThemeIcon size={16} /></button></div>
-        {health.data && !ready && <div className="banner err"><ShieldAlert size={18} /><div>The saved model could not be loaded: {health.data.model_error}</div></div>}
+        {health.data && !ready && <div className="banner err">The saved model could not be loaded: {health.data.model_error}</div>}
         <div className="page" key={location.pathname}>
           <Routes location={location}>
             <Route path="/" element={<Dashboard />} />

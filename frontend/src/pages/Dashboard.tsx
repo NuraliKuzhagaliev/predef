@@ -52,7 +52,7 @@ function RunView({ run }: { run: Run }) {
             <small className="muted">{int(run.n_processed)} of {int(run.n_rows)} rows replayed</small></div>}
           <div style={{ marginTop: 18 }}><Link to={`/alerts?run=${run.id}`}><button className="primary">View alerts <ArrowRight size={16} /></button></Link></div>
         </div>
-        {m && <div className="rings"><Ring value={m.binary.attack_recall} label="attack recall" /><Ring value={m.binary.false_positive_rate ?? 0} label="false-positive rate" color="var(--bad)" /></div>}
+        {m && <div className="rings"><Ring value={m.binary.attack_recall} label="attack recall" /><Ring value={m.binary.false_positive_rate ?? 0} label="false-positive rate" color="bad" /></div>}
       </div>
 
       <div className="grid g4">
@@ -72,10 +72,10 @@ function RunView({ run }: { run: Run }) {
               <TextKpi icon={ScanSearch} label="Missed attacks" value={int(m.binary.fn)} hint={`${pct(m.binary.false_negative_rate)} of attacks`} tone="bad" />
             </div>
             {m.family_recall && (
-              <div className="scroll mt"><table><thead><tr><th>True attack family (ground truth)</th><th className="num">Flows</th><th className="num">Flagged</th><th>Recall</th></tr></thead><tbody>
+              <div className="scroll mt"><table><thead><tr><th>True attack family (ground truth)</th><th className="num">Flows</th><th className="num">Flagged</th><th className="recall-h">Recall</th></tr></thead><tbody>
                 {m.family_recall.map((f) => (
                   <tr key={f.family}><td>{f.family}</td><td className="num">{int(f.support)}</td><td className="num">{int(f.detected)}</td>
-                    <td><div className="scorebar" style={{ justifyContent: "flex-start" }}><i style={{ width: 64 }}><b style={{ width: `${f.recall * 100}%`, background: f.recall < .5 ? "var(--bad)" : "var(--accent)" }} /></i><span className="num mono">{pct(f.recall)}</span></div></td></tr>))}
+                    <td><div className="scorebar" style={{ justifyContent: "flex-start" }}><i style={{ width: 64 }}><b style={{ width: `${f.recall * 100}%`, background: f.recall < .5 ? "var(--signal)" : "var(--ink)" }} /></i><span className="num mono">{pct(f.recall)}</span></div></td></tr>))}
               </tbody></table></div>)}
           </div>
           <div className="card"><h2>Confusion matrix</h2><ConfusionMatrix tn={m.binary.tn} fp={m.binary.fp} fn={m.binary.fn} tp={m.binary.tp} /></div>
@@ -86,11 +86,11 @@ function RunView({ run }: { run: Run }) {
         <div className="grid g21 mt">
           <div className="card"><h2><Activity size={16} />Attack-score distribution</h2>
             <Histogram {...s.score_histogram} />
-            <div className="legend"><span><i style={{ background: "var(--surface-3)", border: "1px solid var(--line-2)" }} />all flows</span><span><i style={{ background: "var(--accent)" }} />alerts (score ≥ threshold)</span></div></div>
+            <div className="legend"><span><i style={{ background: "var(--paper-2)", border: "1px solid var(--ink)" }} />all flows</span><span><i style={{ background: "var(--signal)" }} />alerts (score ≥ threshold)</span></div></div>
           <div className="card"><h2>Predicted family <span className="badge b-info">model prediction</span></h2>
             <Bars items={Object.entries(s.family_counts).map(([label, value]) => ({ label, value }))} />
             <h2 style={{ marginTop: 22 }}>Severity</h2>
-            <Bars color="var(--warn)" items={Object.entries(s.severity_counts).map(([label, value]) => ({ label, value }))} /></div>
+            <Bars color="var(--signal)" items={Object.entries(s.severity_counts).map(([label, value]) => ({ label, value }))} /></div>
         </div>)}
       <RecentRuns />
     </div>
