@@ -2,4 +2,5 @@
 pytest>=8
 pytest-cov
 ruff
+httpx==0.29.0
 python-pptx

@@ -11,3 +11,8 @@ models/*.joblib
 models/pretrained/*.joblib
 # Generated alert logs may contain flow identifiers of the dataset; regenerate them.
 results/alerts_*.jsonl
+
+# web prototype
+backend/data/
+frontend/node_modules/
+frontend/dist/

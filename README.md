@@ -265,3 +265,10 @@ deployable intrusion detection system.
 8. scikit-learn PR 32540, *Fix stratification in StratifiedGroupKFold when shuffle=True.* https://github.com/scikit-learn/scikit-learn/pull/32540
 
 The full reference list (23 items) is in the article.
+
+## Web prototype
+
+A React + FastAPI dashboard (CSV upload, validation, alerts, replay, experiment results) is described in
+[`docs/web-prototype.md`](docs/web-prototype.md): run instructions, API, supported schema, implemented vs planned
+features, verification record, manual checklist and unresolved limitations. It supports UNSW-NB15 only;
+CICIDS2017 is planned, not implemented.
