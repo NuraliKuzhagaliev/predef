@@ -27,10 +27,10 @@ export default function Experiments() {
       <p className="sub">Saved results of the experiment run by this repository. Nothing on this page is computed in the browser or typed in by hand.</p>
       {e.error && <ErrorBox error={e.error} retry={e.reload} />}
       {e.loading && !d && <Loading />}
-      {d && !d.available && <div className="banner">{d.message}</div>}
+      {d && !d.available && <div className="banner"><div>{d.message}</div></div>}
       {d?.available && (<>
-        <div className="banner info">{d.scope}<br />Generated {d.generated_utc} · Python {d.environment?.python} · scikit-learn {d.environment?.scikit_learn}.
-          <b> Cross-dataset (UNSW-NB15 ↔ CICIDS2017) results do not exist yet</b>: CICIDS2017 is not part of the project so far.</div>
+        <div className="banner info"><div>{(d.scope ?? "").replaceAll("`", "")}<br />Generated {d.generated_utc} · Python {d.environment?.python} · scikit-learn {d.environment?.scikit_learn}.
+          <b> Cross-dataset (UNSW-NB15 ↔ CICIDS2017) results do not exist yet</b>: CICIDS2017 is not part of the project so far.</div></div>
 
         <div className="card"><h2>Model comparison on the published UNSW-NB15 test set (selected on validation, default threshold)</h2>
           <div className="scroll"><table><thead><tr><th>Model</th><th className="num">Validation macro-F1</th><th className="num">Test macro-F1</th>
