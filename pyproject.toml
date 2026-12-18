@@ -43,3 +43,4 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.ruff.lint.per-file-ignores]
 "backend/app/main.py" = ["B008"]  # FastAPI File()/Form() defaults are the framework idiom
+"scripts/build_predefense_deck.py" = ["E501"]  # slide copy and references are long literal strings
